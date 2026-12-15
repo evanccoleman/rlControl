@@ -11,6 +11,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from agents.factory import turn_off_training_mode, restore_training_mode
+from agents.factory import normalize_obs
 
 def set_seed(seed):
     """
@@ -32,11 +33,13 @@ def set_seed(seed):
 def run_episode(agent,
                 env: gym.Env,
                 discount: bool = False,
+                episode_infos: list = None,
                 ) -> int:
     """
     Executes a single episode for an agent without LSTM.
 
-    Returns the episode rewards.
+    Returns the episode rewards. If episode_infos is a list, the
+    info of the episode's last step is appended to it.
     """
 
     obs, info = env.reset() # reset env
@@ -48,7 +51,8 @@ def run_episode(agent,
     while not is_episode_over:
 
         # agent chooses action
-        action, _states = agent.predict(obs, deterministic=True)
+        action, _states = agent.predict(normalize_obs(agent, obs),
+                                        deterministic=True)
 
         # environment applies action
         next_obs, reward, terminated, trunc, info = env.step(action)
@@ -61,6 +65,11 @@ def run_episode(agent,
         episode_rewards += reward * total_discount
         total_discount *= agent.gamma
 
+    # hand back the last info (episode statistics, and the outcome
+    # of a docking episode)
+    if episode_infos is not None:
+        episode_infos.append(info)
+
     # return episode returns
     if discount:
         return episode_rewards
@@ -70,11 +79,13 @@ def run_episode(agent,
 def run_episode_lstm(agent,
                      env: gym.Env,
                      discount: bool = False,
+                     episode_infos: list = None,
                      ) -> int:
     """
     Executes a single episode for an agent with LSTM.
 
-    Returns the episode rewards.
+    Returns the episode rewards. If episode_infos is a list, the
+    info of the episode's last step is appended to it.
     """
 
     obs, info = env.reset() # reset env
@@ -88,7 +99,7 @@ def run_episode_lstm(agent,
     while not is_episode_over:
 
         # agent chooses action
-        action, lstm_states = agent.predict(obs,
+        action, lstm_states = agent.predict(normalize_obs(agent, obs),
                                             state=lstm_states,
                                             episode_start=episode_starts,
                                             deterministic=True)
@@ -105,6 +116,11 @@ def run_episode_lstm(agent,
         episode_rewards += reward * total_discount
         total_discount *= agent.gamma
 
+    # hand back the last info (episode statistics, and the outcome
+    # of a docking episode)
+    if episode_infos is not None:
+        episode_infos.append(info)
+
     # return episode returns
     if discount:
         return episode_rewards
@@ -114,11 +130,13 @@ def run_episode_lstm(agent,
 def run_episode_framestacking(agent,
                               env: gym.Env,
                               discount: bool = False,
+                              episode_infos: list = None,
                               ) -> int:
     """
     Executes a single episode for an agent without LSTM.
 
-    Returns the episode rewards.
+    Returns the episode rewards. If episode_infos is a list, the
+    info of the episode's last step is appended to it.
     """
 
     # create deque for testing external to the agent
@@ -139,7 +157,8 @@ def run_episode_framestacking(agent,
 
         # agent chooses action
         stacked_obs = np.array(deque).flatten()
-        action, _states = agent.predict(stacked_obs, deterministic=True)
+        action, _states = agent.predict(normalize_obs(agent, stacked_obs),
+                                        deterministic=True)
 
         # environment applies action
         next_obs, reward, terminated, trunc, info = env.step(action)
@@ -155,6 +174,11 @@ def run_episode_framestacking(agent,
         episode_rewards += reward * total_discount
         total_discount *= agent.gamma
 
+    # hand back the last info (episode statistics, and the outcome
+    # of a docking episode)
+    if episode_infos is not None:
+        episode_infos.append(info)
+
     # return episode returns
     if discount:
         return episode_rewards
@@ -169,6 +193,7 @@ def run_many_episodes(agent,
                       agent_type: str = None,
                       discount: bool = False,
                       progress: bool = False,
+                      episode_infos: list = None,
                       ) -> None:
     """
     Executes episodes in testing mode for an agent.
@@ -176,6 +201,9 @@ def run_many_episodes(agent,
     Returns the average returns from the testing run. If progress
     is True, wraps the episode loop in a tqdm progress bar (caller
     opts in so it does not nest inside walkers_v5.py's outer bar).
+
+    If episode_infos is a list, the info of each episode's last
+    step is appended to it.
     """
 
     # turn off training mode and begin exploitation
@@ -195,13 +223,16 @@ def run_many_episodes(agent,
         # decide whether to run LSTM episode
         if agent_type == "rppo":
             episode_rewards = run_episode_lstm(agent, env,
-                                             discount=discount)
+                                             discount=discount,
+                                             episode_infos=episode_infos)
         elif agent_type == "frameddpg":
             episode_rewards = run_episode_framestacking(agent, env,
-                                                        discount=discount)
+                                                        discount=discount,
+                                                        episode_infos=episode_infos)
         else:
             episode_rewards = run_episode(agent, env,
-                                         discount=discount)
+                                         discount=discount,
+                                         episode_infos=episode_infos)
 
         # add episode returns to running list
         rewards.append(episode_rewards)

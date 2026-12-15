@@ -1,0 +1,40 @@
+66 runs in gateC; 24 chosen; 0 already finished; 24 to run
+8 at a time on 16 logical processors (give --at_once to change it)
+Memory: the 8 largest runs would peak at 4.0 GB together; a run starts only while the peaks of those going stay within 5.3 GB (give --memory_gb to change it).
+Estimate: 30 core-hours on the 2.1 GHz core the timings were taken on (longest run 2.4 h), so about 3.7 h at 8 at a time on cores like that one. It is corrected from the runs' own progress.
+[  1/24] gateC__dock_outage__ppo__lostpen_fixchange__s1 took 28 min | 8 going, 15 waiting, peaks 4.0 of 5.3 GB | about 3.0 h left
+[  2/24] gateC__dock_outage__ppo_stack__fixchange__s1 took 28 min | 8 going, 14 waiting, peaks 4.0 of 5.3 GB | about 3.0 h left
+[  3/24] gateC__dock_outage__ppo_stack__fixchange__s0 took 29 min | 8 going, 13 waiting, peaks 4.0 of 5.3 GB | about 3.0 h left
+[  4/24] gateC__dock_outage__ppo__lostpen_fixchange__s2 took 29 min | 8 going, 12 waiting, peaks 4.0 of 5.3 GB | about 3.0 h left
+[  5/24] gateC__dock_outage__ppo__fixchange__s2 took 29 min | 8 going, 11 waiting, peaks 4.0 of 5.3 GB | about 2.9 h left
+[  6/24] gateC__dock_outage__ppo__lostpen_fixchange__s0 took 29 min | 8 going, 10 waiting, peaks 4.0 of 5.3 GB | about 2.9 h left
+[  7/24] gateC__dock_outage__ppo__fixchange__s0 took 30 min | 8 going, 9 waiting, peaks 4.0 of 5.3 GB | about 2.9 h left
+[  8/24] gateC__dock_outage__ppo__fixchange__s1 took 30 min | 8 going, 8 waiting, peaks 4.0 of 5.3 GB | about 2.8 h left
+[  9/24] gateC__dock_outage__ppo_stack__fixchange__s2 took 26 min | 8 going, 7 waiting, peaks 4.0 of 5.3 GB | about 2.8 h left
+[ 10/24] gateC__dock_outage__ppo_stack__lostpen_fixchange_prev__s0 took 26 min | 8 going, 6 waiting, peaks 4.0 of 5.3 GB | about 2.7 h left
+[ 11/24] gateC__dock_outage__ppo_stack__lostpen_fixchange_prev__s1 took 30 min | 8 going, 5 waiting, peaks 4.0 of 5.3 GB | about 2.7 h left
+[ 12/24] gateC__dock_outage__ppo_stack__lostpen_fixchange__s1 took 33 min | 8 going, 4 waiting, peaks 4.0 of 5.3 GB | about 2.8 h left
+[ 13/24] gateC__dock_outage__ppo_stack__lostpen_fixchange__s0 took 34 min | 8 going, 3 waiting, peaks 4.0 of 5.3 GB | about 2.7 h left
+[ 14/24] gateC__dock_outage__ppo_stack__lostpen_fixchange__s2 took 35 min | 8 going, 2 waiting, peaks 4.0 of 5.3 GB | about 2.7 h left
+[ 15/24] gateC__dock_outage__ppo_stack__lostpen_fixchange_prev__s2 took 36 min | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 3.3 h left
+[Sat 13:09] 15 of 24 finished | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 3.8 h left
+[Sat 13:39] 15 of 24 finished | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 3.1 h left
+[Sat 14:09] 15 of 24 finished | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 2.6 h left
+[Sat 14:39] 15 of 24 finished | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 2.1 h left
+[Sat 15:09] 15 of 24 finished | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 1.7 h left
+[Sat 15:39] 15 of 24 finished | 8 going, 1 waiting, peaks 4.0 of 5.3 GB | about 1.2 h left
+[ 16/24] gateC__dock_outage__rppo__fixchange__s0 took 3.6 h | 8 going, 0 waiting, peaks 4.0 of 5.3 GB | about 3.9 h left
+[Sat 16:11] 16 of 24 finished | 8 going, 0 waiting, peaks 4.0 of 5.3 GB | about 3.4 h left
+[ 17/24] gateC__dock_outage__rppo__lostpen_fixchange_prev__s1 took 3.7 h | 7 going, 0 waiting, peaks 3.5 of 5.3 GB | about 3.2 h left
+[ 18/24] gateC__dock_outage__rppo__lostpen_fixchange__s0 took 3.9 h | 6 going, 0 waiting, peaks 3.0 of 5.3 GB | about 3.2 h left
+[ 19/24] gateC__dock_outage__rppo__fixchange__s2 took 4.0 h | 5 going, 0 waiting, peaks 2.5 of 5.3 GB | about 3.1 h left
+[ 20/24] gateC__dock_outage__rppo__lostpen_fixchange__s2 took 3.9 h | 4 going, 0 waiting, peaks 2.0 of 5.3 GB | about 3.1 h left
+[ 21/24] gateC__dock_outage__rppo__lostpen_fixchange_prev__s0 took 3.9 h | 3 going, 0 waiting, peaks 1.5 of 5.3 GB | about 3.1 h left
+[ 22/24] gateC__dock_outage__rppo__fixchange__s1 took 4.1 h | 2 going, 0 waiting, peaks 1.0 of 5.3 GB | about 2.9 h left
+[ 23/24] gateC__dock_outage__rppo__lostpen_fixchange__s1 took 4.0 h | 1 going, 0 waiting, peaks 0.5 of 5.3 GB | about 2.9 h left
+[Sat 17:04] 23 of 24 finished | 1 going, 0 waiting, peaks 0.5 of 5.3 GB | about 53 min left
+[Sat 17:34] 23 of 24 finished | 1 going, 0 waiting, peaks 0.5 of 5.3 GB | about 1 min left
+[ 24/24] gateC__dock_outage__rppo__lostpen_fixchange_prev__s2 took 1.9 h | 0 going, 0 waiting | under a minute left
+24 finished and 0 failed in 6.0 h; 0 not started
+Time per run here against the 2.1 GHz core, with up to 8 going at once: ppo 0.96, ppo_stack 0.92, rppo 1.53.
+Tables: python study/collect_results.py

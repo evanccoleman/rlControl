@@ -106,6 +106,7 @@ class FrameDDPG:
                  tau: float = 0.005,
                  learning_starts: int = 1000,
                  train_freq: int = 50,
+                 gradient_steps: int = -1,
                  timesteps_counter: int = 0,
                  ):
         """
@@ -144,7 +145,19 @@ class FrameDDPG:
         self.seed = seed
         self.learning_starts = learning_starts
         self.train_freq = train_freq
+        # number of updates each time the agent learns; -1 means
+        # as many updates as steps taken since it last learned
+        self.gradient_steps = gradient_steps
         self.timesteps_counter = timesteps_counter
+
+        # action limits, for clipping noisy actions
+        self.action_low = env.action_space.low
+        self.action_high = env.action_space.high
+
+        # seed the action space, which supplies the random
+        # actions taken before learning starts
+        if seed is not None:
+            env.action_space.seed(seed)
 
         # get dimensions from env
         raw_obs_dim = env.observation_space.shape[0]
@@ -191,8 +204,13 @@ class FrameDDPG:
             while (self.timesteps_counter < total_timesteps_target) and (not is_episode_over):
                 
                 # agent chooses action using deque
+                # (uniformly random until learning starts, as
+                # Stablebaselines3 and Spinning Up do)
                 stacked_obs = np.array(self.deque).flatten()
-                action, _ = self.predict(stacked_obs, deterministic=False)
+                if self.timesteps_counter < self.learning_starts:
+                    action = self.env.action_space.sample()
+                else:
+                    action, _ = self.predict(stacked_obs, deterministic=False)
 
                 # environment applies action
                 next_obs, reward, terminated, trunc, _ = self.env.step(action)
@@ -216,25 +234,41 @@ class FrameDDPG:
                 (self.timesteps_counter > self.learning_starts) and \
                 (self.timesteps_counter % self.train_freq == 0):
 
-                    # sampel minibatch
-                    batch_of_tensors = self._sample_batch()
+                    # learn once for every step taken since the last
+                    # round of learning (unless gradient_steps says otherwise)
+                    num_updates = self.gradient_steps
+                    if num_updates < 0:
+                        num_updates = self.train_freq
 
-                    # update online networks
-                    self._update_critic(batch_of_tensors[0], # states
-                                        batch_of_tensors[1], # actions
-                                        batch_of_tensors[2], # rewards
-                                        batch_of_tensors[3], # next_states
-                                        batch_of_tensors[4], # dones
-                                        )
-                    self._update_actor(batch_of_tensors[0])
+                    for _ in range(0, num_updates):
 
-                    # update target networks
-                    self._soft_update_target("actor")
-                    self._soft_update_target("critic")
+                        # sampel minibatch
+                        batch_of_tensors = self._sample_batch()
+
+                        # update online networks
+                        self._update_critic(batch_of_tensors[0], # states
+                                            batch_of_tensors[1], # actions
+                                            batch_of_tensors[2], # rewards
+                                            batch_of_tensors[3], # next_states
+                                            batch_of_tensors[4], # dones
+                                            )
+                        self._update_actor(batch_of_tensors[0])
+
+                        # update target networks
+                        self._soft_update_target("actor")
+                        self._soft_update_target("critic")
 
                 # move to the next state
                 obs = next_obs
                 is_episode_over = terminated or trunc
+
+    @property
+    def num_timesteps(self):
+        """
+        Number of environment steps taken so far (same name
+        as in Stablebaselines3 agents).
+        """
+        return self.timesteps_counter
 
     def predict(self, state, deterministic=False):
         """
@@ -244,7 +278,11 @@ class FrameDDPG:
         action = self.actor(state_tensor)
         if not deterministic and self.action_noise is not None:
             action = action + torch.FloatTensor(self.action_noise())
-        return action.detach().numpy(), None
+        # keep the action inside the limits of the action space
+        action = np.clip(action.detach().numpy(),
+                         self.action_low,
+                         self.action_high)
+        return action, None
     
     def _store_transition(self, state, action, reward, next_state, done):
         """
@@ -347,7 +385,7 @@ class FrameDDPG:
         """
         self._logger = logger
 
-    def save(self, save_path : str):
+    def save(self, save_path : str, include_buffer : bool = True):
         """
         Save the CustomDDPG agent to a zip file.
         """
@@ -359,8 +397,8 @@ class FrameDDPG:
                     "critic_optimizer": self.critic_optimizer.state_dict(),
                     "action_noise": self.action_noise._sigma[0], # just sigma
                     "stack_size": self.stack_size,
-                    "replay_buffer": self.replay_buffer.buffer,
-                    "replay_position": self.replay_buffer.position,
+                    "replay_buffer": self.replay_buffer.buffer if include_buffer else [],
+                    "replay_position": self.replay_buffer.position if include_buffer else 0,
                     "buffer_size": self.replay_buffer.buffer_size,
                     "batch_size": self.batch_size,
                     "learning_rate": self.learning_rate,
@@ -368,6 +406,7 @@ class FrameDDPG:
                     "tau": self.tau,
                     "learning_starts": self.learning_starts,
                     "train_freq": self.train_freq,
+                    "gradient_steps": self.gradient_steps,
                     "timesteps_counter": self.timesteps_counter
                     },
                    save_path)
@@ -407,6 +446,7 @@ class FrameDDPG:
                     tau=hyperparameters_dict["tau"],
                     learning_starts=hyperparameters_dict["learning_starts"],
                     train_freq=hyperparameters_dict["train_freq"],
+                    gradient_steps=hyperparameters_dict.get("gradient_steps", -1),
                     timesteps_counter=hyperparameters_dict["timesteps_counter"],
                     )
 

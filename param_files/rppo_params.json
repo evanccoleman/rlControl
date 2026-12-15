@@ -1,10 +1,22 @@
 {
-    "learning_rate": 0.001,
-    "n_steps": 4000,
-    "batch_size": 100,
-    "n_epochs": 80,
-    "gamma": 0.99,
-    "gae_lambda": 0.97,
-    "clip_range": 0.2,
-    "target_kl": 0.01
+    "normalize": true,
+    "learning_rate": 2.0633e-05,
+    "n_steps": 512,
+    "batch_size": 64,
+    "n_epochs": 20,
+    "gamma": 0.98,
+    "gae_lambda": 0.92,
+    "clip_range": 0.1,
+    "ent_coef": 0.000401762,
+    "max_grad_norm": 0.8,
+    "vf_coef": 0.58096,
+    "policy_kwargs": {
+        "log_std_init": -2,
+        "ortho_init": false,
+        "activation_fn": "relu",
+        "net_arch": {
+            "pi": [256, 256],
+            "vf": [256, 256]
+        }
+    }
 }

@@ -1,0 +1,54 @@
+132 runs in gateB; 48 chosen; 0 already finished; 48 to run
+8 at a time on 16 logical processors (give --at_once to change it)
+Estimate: 59 core-hours on the 2.1 GHz core the timings were taken on (longest run 2.4 h), so about 7.4 h at 8 at a time on cores like that one. It is corrected as runs finish.
+[  1/48] gateB__dock_full__ppo__base__s1 took 22 min | about 5.0 h left
+[  2/48] gateB__dock_full__ppo__lostpen__s0 took 23 min | about 5.1 h left
+[  3/48] gateB__dock_full__ppo__base__s0 took 23 min | about 5.2 h left
+[  4/48] gateB__dock_novel__ppo__base__s2 took 24 min | about 5.2 h left
+[  5/48] gateB__dock_full__ppo__lostpen__s1 took 24 min | about 5.3 h left
+[  6/48] gateB__dock_full__ppo__base__s2 took 24 min | about 5.3 h left
+[  7/48] gateB__dock_novel__ppo__base__s1 took 25 min | about 5.4 h left
+[  8/48] gateB__dock_novel__ppo__base__s0 took 28 min | about 5.4 h left
+[  9/48] gateB__dock_full__ppo__lostpen__s2 took 22 min | about 5.1 h left
+[ 10/48] gateB__dock_full__ppo_stack__base__s1 took 25 min | about 5.0 h left
+[ 11/48] gateB__dock_full__ppo_stack__base__s0 took 27 min | about 5.0 h left
+[ 12/48] gateB__dock_full__ppo_stack__base__s2 took 26 min | about 5.0 h left
+[ 13/48] gateB__dock_novel__ppo__lostpen__s0 took 30 min | about 5.1 h left
+[ 14/48] gateB__dock_novel__ppo__lostpen__s2 took 29 min | about 5.1 h left
+[ 15/48] gateB__dock_novel__ppo_stack__base__s0 took 26 min | about 5.1 h left
+[ 16/48] gateB__dock_novel__ppo__lostpen__s1 took 31 min | about 5.2 h left
+[ 17/48] gateB__dock_novel__ppo_stack__base__s1 took 26 min | about 4.9 h left
+[ 18/48] gateB__dock_novel__ppo_stack__base__s2 took 24 min | about 4.8 h left
+[ 19/48] gateB__dock_novel__ppo_stack__fixchange__s0 took 25 min | about 4.7 h left
+[ 20/48] gateB__dock_full__ppo_stack__lostpen__s1 took 25 min | about 4.7 h left
+[ 21/48] gateB__dock_full__ppo_stack__lostpen__s0 took 26 min | about 4.7 h left
+[ 22/48] gateB__dock_full__ppo_stack__lostpen__s2 took 24 min | about 4.6 h left
+[ 23/48] gateB__dock_novel__ppo_stack__fixchange__s1 took 29 min | about 4.6 h left
+[ 24/48] gateB__dock_novel__ppo_stack__fixchange__s2 took 33 min | about 4.6 h left
+[ 25/48] gateB__dock_novel__ppo_stack__lostpen__s0 took 27 min | about 4.4 h left
+[ 26/48] gateB__dock_novel__ppo_stack__lostpen__s1 took 24 min | about 4.4 h left
+[ 27/48] gateB__dock_novel__ppo_stack__lostpen__s2 took 29 min | about 4.3 h left
+[ 28/48] gateB__dock_novel__ppo_stack__lostpen_fixchange__s1 took 33 min | about 4.2 h left
+[ 29/48] gateB__dock_novel__ppo_stack__lostpen_fixchange__s0 took 33 min | about 4.3 h left
+[ 30/48] gateB__dock_novel__ppo_stack__lostpen_fixchange__s2 took 37 min | about 4.3 h left
+[ 31/48] gateB__dock_full__rppo__base__s0 took 4.1 h | about 2.8 h left
+[ 32/48] gateB__dock_full__rppo__base__s2 took 4.0 h | about 3.1 h left
+[ 33/48] gateB__dock_full__rppo__base__s1 took 4.6 h | about 3.2 h left
+[ 34/48] gateB__dock_novel__rppo__fixchange__s0 took 4.4 h | about 3.4 h left
+[ 35/48] gateB__dock_novel__rppo__fixchange__s1 took 4.7 h | about 3.3 h left
+[ 36/48] gateB__dock_novel__rppo__base__s0 took 5.0 h | about 3.5 h left
+[ 37/48] gateB__dock_novel__rppo__base__s1 took 6.2 h | about 2.9 h left
+[ 38/48] gateB__dock_novel__rppo__base__s2 took 6.6 h | about 3.1 h left
+[ 39/48] gateB__dock_novel__rppo__fixchange__s2 took 4.4 h | about 2.3 h left
+[ 40/48] gateB__dock_novel__rppo__lostpen__s0 took 3.7 h | about 3.1 h left
+[ 41/48] gateB__dock_novel__rppo__lostpen__s1 took 4.1 h | about 3.4 h left
+[ 42/48] gateB__dock_full__rppo__lostpen__s2 took 4.5 h | about 3.4 h left
+[ 43/48] gateB__dock_full__rppo__lostpen__s1 took 4.9 h | about 3.2 h left
+[ 44/48] gateB__dock_full__rppo__lostpen__s0 took 5.5 h | about 3.2 h left
+[ 45/48] gateB__dock_novel__rppo__lostpen__s2 took 3.6 h | about 2.8 h left
+[ 46/48] gateB__dock_novel__rppo__lostpen_fixchange__s0 took 3.3 h | about 2.5 h left
+[ 47/48] gateB__dock_novel__rppo__lostpen_fixchange__s1 took 2.3 h | about 2.0 h left
+[ 48/48] gateB__dock_novel__rppo__lostpen_fixchange__s2 took 1.9 h | under a minute left
+48 finished and 0 failed in 12.3 h; 0 not started
+This machine took 1.54 times as long per run as the 2.1 GHz core with 8 going at once.
+Tables: python study/collect_results.py

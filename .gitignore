@@ -13,3 +13,4 @@ __pycache__/
 
 # ignore slurm scripts
 *slurm*
+/CHANGES.md

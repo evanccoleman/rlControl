@@ -66,6 +66,12 @@ for label, dirname in config['runs'].items():
     n = len(values)
     x = steps[:n]
     mean = np.array(values)
+
+    # use the agents' own step counts when the run recorded them
+    # (PPO and RPPO do not stop exactly on the steps asked for)
+    steps_path = os.path.join(runs_dir, dirname, 'each_agent_steps.txt')
+    if os.path.exists(steps_path):
+        x = np.atleast_2d(np.loadtxt(steps_path)).mean(axis=0)[:n]
     plot_kwargs = {'label': label}
     if label in colors:
         plot_kwargs['color'] = colors[label]
@@ -73,7 +79,7 @@ for label, dirname in config['runs'].items():
 
     if args.std:
         each_path = os.path.join(runs_dir, dirname, 'each_agent_avgs.txt')
-        per_agent = np.loadtxt(each_path)
+        per_agent = np.atleast_2d(np.loadtxt(each_path))
         stds = np.std(per_agent, axis=0)
         std = stds[:n]
         plt.fill_between(x, mean - std, mean + std,
@@ -82,8 +88,12 @@ for label, dirname in config['runs'].items():
 # format the plot
 plt.title(config['title'])
 plt.xlabel('Number of Steps')
-plt.ylabel('Average Rewards')
-plt.ylim((-1000, 2500))
+plt.ylabel(config.get('ylabel', 'Average Rewards'))
+# "ylim": [low, high] in the instructions sets the y range and
+# "ylim": null lets matplotlib choose; the default is the old fixed range
+ylim = config.get('ylim', (-1000, 2500))
+if ylim is not None:
+    plt.ylim(ylim)
 ax = plt.gca()
 ax.xaxis.set_major_locator(ticker.MaxNLocator(nbins=11, integer=True))
 ax.tick_params(axis='x', rotation=45)

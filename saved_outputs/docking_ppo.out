@@ -1,0 +1,92 @@
+120 runs in docking; 80 chosen; 0 already finished; 80 to run
+8 at a time on 16 logical processors (give --at_once to change it)
+Memory: the 8 largest runs would peak at 4.0 GB together; a run starts only while the peaks of those going stay within 8.1 GB (give --memory_gb to change it).
+Estimate: 84 core-hours on the 2.1 GHz core the timings were taken on (longest run 1.1 h), so about 10.5 h at 8 at a time on cores like that one. It is corrected from the runs' own progress.
+[Sun 09:56] 0 of 80 finished | 8 going, 72 waiting, peaks 4.0 of 8.1 GB | about 7.8 h left
+[  1/80] docking__dock_full__ppo__base__s105 took 46 min | 8 going, 71 waiting, peaks 4.0 of 8.1 GB | about 7.8 h left
+[  2/80] docking__dock_full__ppo__base__s100 took 46 min | 8 going, 70 waiting, peaks 4.0 of 8.1 GB | about 7.8 h left
+[  3/80] docking__dock_full__ppo__base__s102 took 47 min | 8 going, 69 waiting, peaks 4.0 of 8.1 GB | about 7.7 h left
+[  4/80] docking__dock_full__ppo__base__s101 took 48 min | 8 going, 67 waiting, peaks 4.0 of 8.1 GB | about 7.7 h left
+[  5/80] docking__dock_full__ppo__base__s106 took 48 min | 8 going, 67 waiting, peaks 4.0 of 8.1 GB | about 7.7 h left
+[  6/80] docking__dock_full__ppo__base__s104 took 49 min | 8 going, 66 waiting, peaks 4.0 of 8.1 GB | about 7.7 h left
+[  7/80] docking__dock_full__ppo__base__s103 took 52 min | 8 going, 65 waiting, peaks 4.0 of 8.1 GB | about 7.7 h left
+[  8/80] docking__dock_full__ppo__base__s107 took 53 min | 8 going, 64 waiting, peaks 4.0 of 8.1 GB | about 7.5 h left
+[Sun 10:49] 8 of 80 finished | 8 going, 64 waiting, peaks 4.0 of 8.1 GB | about 7.0 h left
+[  9/80] docking__dock_full__ppo__base__s109 took 44 min | 8 going, 63 waiting, peaks 4.0 of 8.1 GB | about 6.9 h left
+[ 10/80] docking__dock_full__ppo__base__s108 took 45 min | 8 going, 62 waiting, peaks 4.0 of 8.1 GB | about 6.9 h left
+[ 11/80] docking__dock_novel__ppo__base__s101 took 50 min | 8 going, 61 waiting, peaks 4.0 of 8.1 GB | about 6.8 h left
+[ 12/80] docking__dock_novel__ppo__base__s102 took 50 min | 8 going, 60 waiting, peaks 4.0 of 8.1 GB | about 6.8 h left
+[ 13/80] docking__dock_novel__ppo__base__s100 took 51 min | 8 going, 59 waiting, peaks 4.0 of 8.1 GB | about 6.8 h left
+[ 14/80] docking__dock_novel__ppo__base__s105 took 48 min | 8 going, 58 waiting, peaks 4.0 of 8.1 GB | about 6.9 h left
+[ 15/80] docking__dock_novel__ppo__base__s103 took 52 min | 8 going, 57 waiting, peaks 4.0 of 8.1 GB | about 7.0 h left
+[ 16/80] docking__dock_novel__ppo__base__s104 took 50 min | 8 going, 56 waiting, peaks 4.0 of 8.1 GB | about 7.0 h left
+[Sun 11:38] 16 of 80 finished | 8 going, 56 waiting, peaks 4.0 of 8.1 GB | about 6.5 h left
+[ 17/80] docking__dock_novel__ppo__base__s106 took 52 min | 8 going, 55 waiting, peaks 4.0 of 8.1 GB | about 6.4 h left
+[ 18/80] docking__dock_novel__ppo__base__s107 took 53 min | 8 going, 54 waiting, peaks 4.0 of 8.1 GB | about 6.3 h left
+[ 19/80] docking__dock_novel__ppo__base__s108 took 51 min | 8 going, 53 waiting, peaks 4.0 of 8.1 GB | about 6.2 h left
+[ 20/80] docking__dock_novel__ppo__fixchange__s100 took 52 min | 8 going, 52 waiting, peaks 4.0 of 8.1 GB | about 6.2 h left
+[ 21/80] docking__dock_novel__ppo__fixchange__s103 took 50 min | 8 going, 51 waiting, peaks 4.0 of 8.1 GB | about 6.2 h left
+[ 22/80] docking__dock_novel__ppo__fixchange__s102 took 50 min | 8 going, 50 waiting, peaks 4.0 of 8.1 GB | about 6.2 h left
+[ 23/80] docking__dock_novel__ppo__fixchange__s101 took 51 min | 8 going, 49 waiting, peaks 4.0 of 8.1 GB | about 6.1 h left
+[ 24/80] docking__dock_novel__ppo__base__s109 took 56 min | 8 going, 48 waiting, peaks 4.0 of 8.1 GB | about 6.2 h left
+[Sun 12:31] 24 of 80 finished | 8 going, 48 waiting, peaks 4.0 of 8.1 GB | about 5.7 h left
+[ 25/80] docking__dock_novel__ppo__fixchange__s104 took 51 min | 8 going, 47 waiting, peaks 4.0 of 8.1 GB | about 5.6 h left
+[ 26/80] docking__dock_novel__ppo__fixchange__s105 took 49 min | 8 going, 46 waiting, peaks 4.0 of 8.1 GB | about 5.6 h left
+[ 27/80] docking__dock_novel__ppo__fixchange__s106 took 52 min | 8 going, 45 waiting, peaks 4.0 of 8.1 GB | about 5.5 h left
+[ 28/80] docking__dock_novel__ppo__fixchange__s108 took 51 min | 8 going, 44 waiting, peaks 4.0 of 8.1 GB | about 5.5 h left
+[ 29/80] docking__dock_novel__ppo__fixchange__s109 took 53 min | 8 going, 43 waiting, peaks 4.0 of 8.1 GB | about 5.5 h left
+[ 30/80] docking__dock_novel__ppo__fixchange__s107 took 56 min | 8 going, 42 waiting, peaks 4.0 of 8.1 GB | about 5.5 h left
+[ 31/80] docking__dock_outage__ppo__fixchange__s100 took 59 min | 8 going, 41 waiting, peaks 4.0 of 8.1 GB | about 5.5 h left
+[ 32/80] docking__dock_outage__ppo__fixchange__s101 took 58 min | 8 going, 40 waiting, peaks 4.0 of 8.1 GB | about 5.5 h left
+[Sun 13:29] 32 of 80 finished | 8 going, 40 waiting, peaks 4.0 of 8.1 GB | about 5.1 h left
+[ 33/80] docking__dock_outage__ppo__fixchange__s102 took 55 min | 8 going, 39 waiting, peaks 4.0 of 8.1 GB | about 5.0 h left
+[ 34/80] docking__dock_outage__ppo__fixchange__s103 took 58 min | 8 going, 38 waiting, peaks 4.0 of 8.1 GB | about 4.1 h left
+[ 35/80] docking__dock_outage__ppo__fixchange__s104 took 1.0 h | 8 going, 37 waiting, peaks 4.0 of 8.1 GB | about 4.2 h left
+[ 36/80] docking__dock_outage__ppo__fixchange__s105 took 1.0 h | 8 going, 36 waiting, peaks 4.0 of 8.1 GB | about 4.2 h left
+[ 37/80] docking__dock_outage__ppo__fixchange__s107 took 59 min | 8 going, 35 waiting, peaks 4.0 of 8.1 GB | about 4.2 h left
+[ 38/80] docking__dock_outage__ppo__fixchange__s106 took 1.0 h | 8 going, 34 waiting, peaks 4.0 of 8.1 GB | about 4.1 h left
+[ 39/80] docking__dock_outage__ppo__fixchange__s109 took 56 min | 8 going, 33 waiting, peaks 4.0 of 8.1 GB | about 3.9 h left
+[ 40/80] docking__dock_outage__ppo__fixchange__s108 took 1.0 h | 8 going, 32 waiting, peaks 4.0 of 8.1 GB | about 4.3 h left
+[ 41/80] docking__dock_full__ppo_stack__base__s100 took 51 min | 8 going, 31 waiting, peaks 4.0 of 8.1 GB | about 3.8 h left
+[ 42/80] docking__dock_full__ppo_stack__base__s101 took 56 min | 8 going, 30 waiting, peaks 4.0 of 8.1 GB | about 3.8 h left
+[ 43/80] docking__dock_full__ppo_stack__base__s102 took 52 min | 8 going, 29 waiting, peaks 4.0 of 8.1 GB | about 3.6 h left
+[ 44/80] docking__dock_full__ppo_stack__base__s105 took 51 min | 8 going, 28 waiting, peaks 4.0 of 8.1 GB | about 3.5 h left
+[ 45/80] docking__dock_full__ppo_stack__base__s104 took 54 min | 8 going, 27 waiting, peaks 4.0 of 8.1 GB | about 3.5 h left
+[ 46/80] docking__dock_full__ppo_stack__base__s103 took 55 min | 8 going, 26 waiting, peaks 4.0 of 8.1 GB | about 3.5 h left
+[ 47/80] docking__dock_full__ppo_stack__base__s106 took 52 min | 8 going, 25 waiting, peaks 4.0 of 8.1 GB | about 3.4 h left
+[ 48/80] docking__dock_full__ppo_stack__base__s107 took 1.0 h | 8 going, 24 waiting, peaks 4.0 of 8.1 GB | about 3.2 h left
+[ 49/80] docking__dock_full__ppo_stack__base__s108 took 58 min | 8 going, 23 waiting, peaks 4.0 of 8.1 GB | about 3.0 h left
+[ 50/80] docking__dock_full__ppo_stack__base__s109 took 52 min | 8 going, 22 waiting, peaks 4.0 of 8.1 GB | about 3.0 h left
+[ 51/80] docking__dock_novel__ppo_stack__base__s104 took 52 min | 8 going, 21 waiting, peaks 4.0 of 8.1 GB | about 2.7 h left
+[ 52/80] docking__dock_novel__ppo_stack__base__s101 took 58 min | 8 going, 20 waiting, peaks 4.0 of 8.1 GB | about 2.7 h left
+[ 53/80] docking__dock_novel__ppo_stack__base__s100 took 58 min | 8 going, 19 waiting, peaks 4.0 of 8.1 GB | about 2.7 h left
+[ 54/80] docking__dock_novel__ppo_stack__base__s102 took 56 min | 8 going, 18 waiting, peaks 4.0 of 8.1 GB | about 2.7 h left
+[ 55/80] docking__dock_novel__ppo_stack__base__s103 took 57 min | 8 going, 17 waiting, peaks 4.0 of 8.1 GB | about 2.5 h left
+[ 56/80] docking__dock_novel__ppo_stack__base__s105 took 57 min | 8 going, 16 waiting, peaks 4.0 of 8.1 GB | about 2.4 h left
+[ 57/80] docking__dock_novel__ppo_stack__base__s106 took 55 min | 8 going, 15 waiting, peaks 4.0 of 8.1 GB | about 2.1 h left
+[ 58/80] docking__dock_novel__ppo_stack__base__s107 took 1.0 h | 8 going, 14 waiting, peaks 4.0 of 8.1 GB | about 1.9 h left
+[ 59/80] docking__dock_novel__ppo_stack__fixchange__s100 took 53 min | 8 going, 13 waiting, peaks 4.0 of 8.1 GB | about 1.9 h left
+[ 60/80] docking__dock_novel__ppo_stack__base__s108 took 55 min | 8 going, 12 waiting, peaks 4.0 of 8.1 GB | about 1.8 h left
+[ 61/80] docking__dock_novel__ppo_stack__fixchange__s102 took 53 min | 8 going, 11 waiting, peaks 4.0 of 8.1 GB | about 1.8 h left
+[ 62/80] docking__dock_novel__ppo_stack__fixchange__s101 took 57 min | 8 going, 10 waiting, peaks 4.0 of 8.1 GB | about 1.8 h left
+[ 63/80] docking__dock_novel__ppo_stack__base__s109 took 59 min | 8 going, 9 waiting, peaks 4.0 of 8.1 GB | about 1.8 h left
+[ 64/80] docking__dock_novel__ppo_stack__fixchange__s103 took 57 min | 8 going, 8 waiting, peaks 4.0 of 8.1 GB | about 1.5 h left
+[ 65/80] docking__dock_novel__ppo_stack__fixchange__s104 took 53 min | 8 going, 7 waiting, peaks 4.0 of 8.1 GB | about 1.2 h left
+[ 66/80] docking__dock_novel__ppo_stack__fixchange__s105 took 57 min | 8 going, 6 waiting, peaks 4.0 of 8.1 GB | about 1.0 h left
+[ 67/80] docking__dock_novel__ppo_stack__fixchange__s106 took 55 min | 8 going, 5 waiting, peaks 4.0 of 8.1 GB | about 59 min left
+[ 68/80] docking__dock_novel__ppo_stack__fixchange__s107 took 57 min | 8 going, 4 waiting, peaks 4.0 of 8.1 GB | about 55 min left
+[ 69/80] docking__dock_novel__ppo_stack__fixchange__s109 took 54 min | 8 going, 3 waiting, peaks 4.0 of 8.1 GB | about 55 min left
+[ 70/80] docking__dock_novel__ppo_stack__fixchange__s108 took 56 min | 8 going, 2 waiting, peaks 4.0 of 8.1 GB | about 55 min left
+[ 71/80] docking__dock_outage__ppo_stack__fixchange__s100 took 56 min | 8 going, 1 waiting, peaks 4.0 of 8.1 GB | about 54 min left
+[ 72/80] docking__dock_outage__ppo_stack__fixchange__s101 took 57 min | 8 going, 0 waiting, peaks 4.0 of 8.1 GB | about 55 min left
+[ 73/80] docking__dock_outage__ppo_stack__fixchange__s102 took 57 min | 7 going, 0 waiting, peaks 3.5 of 8.1 GB | about 38 min left
+[ 74/80] docking__dock_outage__ppo_stack__fixchange__s103 took 56 min | 6 going, 0 waiting, peaks 3.0 of 8.1 GB | about 24 min left
+[ 75/80] docking__dock_outage__ppo_stack__fixchange__s104 took 52 min | 5 going, 0 waiting, peaks 2.5 of 8.1 GB | about 24 min left
+[ 76/80] docking__dock_outage__ppo_stack__fixchange__s105 took 55 min | 4 going, 0 waiting, peaks 2.0 of 8.1 GB | about 18 min left
+[ 77/80] docking__dock_outage__ppo_stack__fixchange__s107 took 54 min | 3 going, 0 waiting, peaks 1.5 of 8.1 GB | about 17 min left
+[ 78/80] docking__dock_outage__ppo_stack__fixchange__s106 took 56 min | 2 going, 0 waiting, peaks 1.0 of 8.1 GB | about 15 min left
+[ 79/80] docking__dock_outage__ppo_stack__fixchange__s108 took 54 min | 1 going, 0 waiting, peaks 0.5 of 8.1 GB | about 12 min left
+[ 80/80] docking__dock_outage__ppo_stack__fixchange__s109 took 48 min | 0 going, 0 waiting | under a minute left
+80 finished and 0 failed in 9.2 h; 0 not started
+Time per run here against the 2.1 GHz core, with up to 8 going at once: ppo 0.87, ppo_stack 0.83.
+Tables: python study/collect_results.py

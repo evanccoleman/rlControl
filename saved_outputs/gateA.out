@@ -1,0 +1,13 @@
+36 runs in gateA; 36 chosen; 0 already finished; 36 to run
+8 at a time on 16 logical processors (give --at_once to change it)
+Memory: the 8 largest runs would peak at 14.6 GB together; a run starts only while the peaks of those going stay within 8.9 GB (give --memory_gb to change it).
+Estimate: 88 core-hours on the 2.1 GHz core the timings were taken on (longest run 3.8 h), so about 11.0 h at 8 at a time on cores like that one. It is corrected from the runs' own progress.
+[Fri 09:35] 0 of 36 finished | 8 going, 28 waiting, peaks 5.2 of 8.9 GB | about 10.5 h left
+[  1/36] gateA__hc_full__ppo__base__s1 took 35 min | 8 going, 27 waiting, peaks 5.8 of 8.9 GB | about 10.5 h left
+[  2/36] gateA__hc_full__ppo__base__s2 took 35 min | 8 going, 26 waiting, peaks 7.6 of 8.9 GB | about 10.5 h left
+[  3/36] gateA__hc_full__ppo_stack__base__s0 took 39 min | 8 going, 25 waiting, peaks 7.9 of 8.9 GB | about 10.6 h left
+[  4/36] gateA__hc_full__ppo_stack__base__s2 took 39 min | 8 going, 24 waiting, peaks 8.3 of 8.9 GB | about 10.6 h left
+[  5/36] gateA__hc_full__ppo_stack__base__s1 took 40 min | 8 going, 23 waiting, peaks 8.7 of 8.9 GB | about 10.6 h left
+[  6/36] gateA__hc_full__ppo__base__s0 took 40 min | 8 going, 22 waiting, peaks 8.7 of 8.9 GB | about 10.6 h left
+
+Stopping 8 runs. Give the same command again to carry on; finished runs are kept.

@@ -1,0 +1,16 @@
+# The packages the study's runs need, at the versions pinned in requirements.txt.
+# (requirements.txt is a full freeze of a conda environment and includes
+# packages that a plain pip install on another machine does not need.)
+#
+# On a cluster without GPUs, install the CPU build of PyTorch first:
+#   pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-study.txt
+torch==2.9.1
+numpy==2.4.1
+gymnasium==1.2.2
+mujoco==3.4.0
+imageio==2.37.2
+stable_baselines3==2.8.0a4
+sb3_contrib==2.8.0a0
+matplotlib==3.10.8
+tqdm==4.67.1

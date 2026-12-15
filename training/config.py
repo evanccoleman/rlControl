@@ -47,6 +47,17 @@ def read_command(argv) -> Namespace:
                         -v (save video of eval episodes)
                         --trackbodyid {body id for tracking camera}
                         --no_save (do not save agent)
+                (3) Fixed seeds, a 4-frame stack, and the docking env.
+                    python walkers_v5.py
+                        -a ppo
+                        -e CWHDocking-v0
+                        -p remove_velocity
+                        -f ../param_files/docking_ppo_params.json
+                        --stack_size 4
+                        --seeds 0 1 2
+                        -i 25000 -j 25000 -k 100 -m 500000
+                        --run_name my_docking_test
+                        -q
     """
 
     # create the argument parser
@@ -132,5 +143,88 @@ def read_command(argv) -> Namespace:
                                 (default 1, which is typically the \
                                 torso in MuJoCo walker envs).")
 
+    # options for seeds and for where a run is written
+    parser.add_argument("--seeds",
+                        type=int, nargs="+", default=None,
+                        metavar="S", help="Training seeds, one agent/env \
+                                pair per seed (default 0, 1, ..., N-1). \
+                                When given, -n is set to match.")
+    parser.add_argument("--test_seed",
+                        type=int, default=10_000,
+                        metavar="S", help="Seed of the test episodes. \
+                                Every round of testing runs the same \
+                                episodes (default 10000).")
+    parser.add_argument("--run_name",
+                        type=str, default=None,
+                        metavar="NAME", help="Name of this run's output \
+                                directory (default: built from agent, \
+                                env and the time). Give one whenever \
+                                several runs start together, or they \
+                                can end up in the same directory.")
+    parser.add_argument("--output_dir",
+                        type=str, default="../outputs",
+                        metavar="DIR", help="Where outputs are written \
+                                (default ../outputs).")
+    parser.add_argument("--skip_finished",
+                        action="store_true",
+                        help="If present, exit at once when a run \
+                                with this --run_name has already \
+                                finished (for resubmitted batch jobs).")
+    parser.add_argument("--no_buffer",
+                        action="store_true",
+                        help="If present, save CustomDDPG and \
+                                FrameDDPG agents without their replay \
+                                buffer, which is large.")
+    parser.add_argument("--eval_callback",
+                        action="store_true",
+                        help="If present, also run Stablebaselines3's \
+                                EvalCallback during training (default \
+                                False: this script already tests the \
+                                agent after every training interval).")
+    parser.add_argument("--threads",
+                        type=int, default=1,
+                        metavar="T", help="Number of CPU threads PyTorch \
+                                may use (default 1, which is fastest \
+                                for networks this small and required \
+                                when many runs share one node).")
+
+    # options for memory (any agent)
+    parser.add_argument("--stack_size",
+                        type=int, default=None,
+                        metavar="K", help="Give the agent the last K \
+                                observations (default None: only the \
+                                current one). FrameDDPG stacks for \
+                                itself and uses K in place of the \
+                                stack_size in its hyperparameters file; \
+                                every other agent gets a wrapped env.")
+    parser.add_argument("--prev_action",
+                        type=str, default=None, choices=["on", "off"],
+                        help="Whether the previous action is appended \
+                                to the observation (default: on for \
+                                the two hidden-velocity conditions of \
+                                CWHDocking-v0, off otherwise).")
+
+    # options for the docking env (-e CWHDocking-v0)
+    parser.add_argument("--outage_length",
+                        type=int, default=32,
+                        metavar="L", help="Docking with -p outage: number \
+                                of consecutive steps without a \
+                                measurement (default 32).")
+    parser.add_argument("--fix_change",
+                        action="store_true",
+                        help="Docking with hidden velocity: also \
+                                observe the change in position since \
+                                the previous step. Note that this alone \
+                                is a memory of two frames.")
+    parser.add_argument("--lost_penalty",
+                        type=float, default=0.0,
+                        metavar="X", help="Docking: reward subtracted \
+                                for drifting out of range (default 0).")
+    parser.add_argument("--crash_rule",
+                        action="store_true",
+                        help="Docking: arriving too fast ends the \
+                                episode as a failure (default False: \
+                                it is only counted).")
+
     # return the parsed arguments
-    return parser.parse_args()
+    return parser.parse_args(argv)
