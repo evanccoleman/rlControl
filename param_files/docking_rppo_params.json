@@ -1,0 +1,17 @@
+{
+    "normalize": true,
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "policy_kwargs": {
+        "activation_fn": "relu",
+        "net_arch": {
+            "pi": [256, 256],
+            "vf": [256, 256]
+        }
+    }
+}

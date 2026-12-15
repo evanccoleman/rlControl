@@ -1,0 +1,15 @@
+condition,controller,mean_return,docked,docked_clean,fast_arrival,lost,timeout,steps_to_dock,delta_v,settings
+dock_full,full state,47.64354058168266,1.0,1.0,0.0,0.0,0.0,120.5,2.3900169104354116,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; coast when blind"
+dock_novel,no memory,-143.39685798938265,0.0,0.0,0.0,1.0,0.0,nan,2.2178000000000018,thrust away at 100%; coast when blind
+dock_novel,fix + previous command,47.105132886446725,1.0,1.0,0.0,0.0,0.0,121.0,2.422825829820493,"fix written into the command; brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; coast when blind"
+dock_novel,"fix + change, no memory",46.5007637261268,1.0,1.0,0.0,0.0,0.0,123.5,2.4521154938739658,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; coast when blind"
+dock_novel,2 frames,46.63080510725195,1.0,1.0,0.0,0.0,0.0,122.0,2.43073649854652,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; hold when blind"
+dock_novel,4 frames,46.630805107251916,1.0,1.0,0.0,0.0,0.0,122.0,2.430736498546513,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; hold when blind"
+dock_novel,8 frames,46.6308051072519,1.0,1.0,0.0,0.0,0.0,122.0,2.430736498546509,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; hold when blind"
+dock_novel,Kalman filter,46.630805104435794,1.0,1.0,0.0,0.0,0.0,122.0,2.430736506312395,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; coast when blind"
+dock_outage,no memory,-158.48516380995483,0.0,0.0,0.0,1.0,0.0,nan,1.9560000000000013,thrust away at 100%; coast when blind
+dock_outage,"fix + change, no memory",37.0451249056271,1.0,0.38,0.62,0.0,0.0,178.5,2.6138803569510323,"brake at 50% thrust, arrive at 0.08 m/s, gain 1.0; coast when blind"
+dock_outage,2 frames,34.0746038213128,0.99,0.93,0.07,0.0,0.01,147.0,2.9950240775790866,"brake at 50% thrust, arrive at 0.08 m/s, gain 0.5; hold when blind"
+dock_outage,4 frames,37.67369864432613,1.0,0.93,0.07,0.0,0.0,145.5,2.82397741067396,"brake at 50% thrust, arrive at 0.08 m/s, gain 0.5; hold when blind"
+dock_outage,8 frames,41.00017645774061,1.0,0.97,0.03,0.0,0.0,141.0,2.578673341437114,"brake at 50% thrust, arrive at 0.08 m/s, gain 0.5; hold when blind"
+dock_outage,Kalman filter,46.63080515646877,1.0,1.0,0.0,0.0,0.0,122.0,2.4307365453778713,"brake at 75% thrust, arrive at 0.08 m/s, gain 0.5; coast when blind"
